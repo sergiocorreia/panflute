@@ -10,7 +10,7 @@ Entries before 3.0.0 are brief; see the
 
 ### Fixed
 
-- `stringify` places the opening quote before a quoted passage that begins with nested formatting.
+- `stringify` places the opening quote before a quoted passage that begins with nested formatting. (#268)
 
 ## 3.0.0 (2026-11-20)
 
