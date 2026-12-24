@@ -6,6 +6,12 @@ Entries before 3.0.0 are brief; see the
 [commit history](https://github.com/sergiocorreia/panflute/commits/master) for details.
 
 
+## Unreleased
+
+### Fixed
+
+- `stringify` places the opening quote before a quoted passage that begins with nested formatting. (#268)
+
 ## 3.0.0 (2026-11-20)
 
 The first release since 2.3.1 (March 2024). It requires Python 3.10 or later,

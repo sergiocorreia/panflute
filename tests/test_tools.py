@@ -39,6 +39,8 @@ def test_stringify_quoted():
     single = pf.Plain(pf.Quoted(pf.Str('x'), quote_type='SingleQuote'))
     assert pf.stringify(single) == '"x"'
     assert pf.stringify(pf.Plain(pf.Quoted())) == ''
+    nested = pf.Quoted(pf.Emph(pf.Str('hello')), pf.Space, pf.Str('world'))
+    assert pf.stringify(nested) == '"hello world"'
 
 
 def test_stringify_blocks():

@@ -308,7 +308,7 @@ def stringify(element: Element | ListContainer, newlines: bool = True) -> str:
     """
 
     def stop_if(e):
-        return isinstance(e, (DefinitionList, Cite))
+        return isinstance(e, (DefinitionList, Cite, Quoted))
 
     def attach_str(e, doc, answer):
         if hasattr(e, 'text'):
@@ -326,15 +326,10 @@ def stringify(element: Element | ListContainer, newlines: bool = True) -> str:
             ans = '\n'.join(ans)
         elif type(e) == Cite:
             ans = stringify(e.content)
+        elif isinstance(e, Quoted) and e.content:
+            ans = '"' + stringify(e.content, newlines=newlines) + '"'
         else:
             ans = ''
-
-        # Add quotes around the contents of Quoted()
-        if type(e.parent) == Quoted:
-            if e.index_in_parent == 0:
-                ans = '"' + ans
-            if e.index_in_parent == len(e.container) - 1:
-                ans += '"'
 
         answer.append(ans)
 
